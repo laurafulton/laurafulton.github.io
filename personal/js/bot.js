@@ -29,7 +29,6 @@ $(function() {
 	.fbMessenger('message', '', '', { timestamp: now, delay: 0 })
 	.fbMessenger('showQuickReplies', [
 		'<a href="#scroll-to-work" id="work-link">Portfolio</a>',
-		// '<a href="https://medium.com/@rachitgupta" target="_blank">Research</a>',
 		'<a href="#scroll-to-about">About</a>',
 		'<a href="resume.pdf" target="_blank">Resume</a>'
 	], { timestamp: now, delay: 1500 })
