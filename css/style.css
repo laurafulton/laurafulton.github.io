@@ -592,3 +592,179 @@ top: 0px;
 }
 
 
+
+/* ===== Homepage sections (2026 refresh) ===== */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+}
+.skip-link:focus {
+  left: 16px;
+  top: 16px;
+  background: #fff;
+  padding: 8px 12px;
+  z-index: 1000;
+}
+
+nav.site-nav {
+  background: transparent;
+  box-shadow: none;
+  height: auto;
+  line-height: 1.5;
+  float: left;
+  width: auto;
+}
+nav.site-nav ul {
+  margin: 0;
+}
+nav.site-nav ul li {
+  float: none;
+  display: inline-block;
+  margin-right: 20px;
+}
+nav.site-nav ul li a {
+  color: #212121;
+  padding: 0;
+  font-size: 16px;
+}
+nav.site-nav ul li a:hover {
+  background: transparent;
+  color: #3a9e86;
+}
+
+.page-section {
+  padding-top: 48px;
+  scroll-margin-top: 24px;
+}
+
+.hero-name {
+  font-size: 44px;
+  font-weight: 500;
+  margin: 40px 0 8px;
+}
+.hero-role {
+  font-size: 22px;
+  color: #555;
+  margin: 0 0 32px;
+}
+
+.about-copy p {
+  font-size: 18px;
+  line-height: 1.65;
+  margin: 0 0 18px;
+  max-width: 42em;
+}
+.about-photo {
+  margin-top: 8px;
+  width: 100%;
+}
+
+h2.section-title {
+  font-size: 30px;
+  font-weight: 500;
+  text-align: left;
+  margin: 0 0 8px;
+}
+.section-intro {
+  font-size: 18px;
+  line-height: 1.6;
+  color: #444;
+  margin: 24px 0;
+  max-width: 42em;
+}
+
+.case-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 24px;
+}
+.case-study {
+  border: 1px solid #e3e3e3;
+  border-top: 4px solid #65D5BA;
+  border-radius: 8px;
+  padding: 24px;
+  background: #fff;
+}
+.case-study h3 {
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1.35;
+  margin: 0 0 16px;
+}
+.case-study dl {
+  margin: 0 0 16px;
+}
+.case-study dt {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #3a9e86;
+  margin-top: 12px;
+}
+.case-study dd {
+  margin: 4px 0 0;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.role {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  margin: 24px 0 8px;
+}
+.role h3 {
+  font-size: 22px;
+  font-weight: 500;
+  margin: 0 0 4px;
+}
+.role-logo {
+  width: 96px;
+  flex-shrink: 0;
+  margin-top: 6px;
+}
+.role-meta {
+  color: #666;
+  margin: 0 0 12px;
+}
+.role p {
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+a.prior-card {
+  display: block;
+  padding: 3.5% !important;
+  color: inherit;
+}
+a.prior-card .large-text {
+  display: block;
+}
+a:focus-visible {
+  outline: 3px solid #3a9e86;
+  outline-offset: 3px;
+}
+
+@media only screen and (max-width: 600px) {
+  body {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  header {
+    text-align: left;
+  }
+  nav.site-nav {
+    float: none;
+  }
+  .hero-name {
+    font-size: 32px;
+  }
+  .case-grid {
+    grid-template-columns: 1fr;
+  }
+  .role {
+    flex-direction: column;
+    gap: 8px;
+  }
+}
