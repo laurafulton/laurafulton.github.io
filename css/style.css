@@ -655,9 +655,13 @@ nav.site-nav ul li a:hover {
   max-width: 42em;
 }
 .about-photo {
-  margin-top: 8px;
+  display: block;
+  margin: 8px auto 0;
   width: 100%;
+  max-width: 380px;
   height: auto;
+  border-radius: 50%;
+  box-shadow: 0px 1px 30px rgba(121, 107, 93, 0.25);
 }
 
 h2.section-title {
