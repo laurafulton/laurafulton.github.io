@@ -701,6 +701,7 @@ h2.section-title {
   aspect-ratio: 4 / 3;
   object-fit: cover;
   margin: -24px -24px 20px;
+  border-bottom: 1px solid #e3e3e3;
 }
 .case-study h3 {
   font-size: 21px;
