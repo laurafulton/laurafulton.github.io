@@ -648,6 +648,9 @@ nav.site-nav ul li a:hover {
   margin: 0 0 32px;
 }
 
+#about .row .col.about-copy {
+  padding-left: 0;
+}
 .about-copy p {
   font-size: 18px;
   line-height: 1.65;
@@ -801,5 +804,32 @@ a:focus-visible {
   .role {
     flex-direction: column;
     gap: 8px;
+  }
+}
+
+/* Headshot placement: above the name on phones and tablets, beside the bio on desktop */
+.hero-photo-mobile {
+  display: none;
+}
+@media only screen and (max-width: 992px) {
+  .hero-photo-mobile {
+    display: block;
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    margin: 8px 0 20px;
+    box-shadow: 0px 1px 20px rgba(121, 107, 93, 0.25);
+  }
+  .about-photo-desktop {
+    display: none;
+  }
+  #about.page-section {
+    padding-top: 16px;
+  }
+  #about .x-small-spacer {
+    display: none;
+  }
+  .hero-name {
+    margin-top: 0;
   }
 }
