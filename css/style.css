@@ -690,6 +690,18 @@ h2.section-title {
   padding: 24px;
   background: #fff;
 }
+.case-study {
+  overflow: hidden;
+}
+.case-photo {
+  display: block;
+  width: calc(100% + 48px);
+  max-width: none;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  margin: -24px -24px 20px;
+}
 .case-study h3 {
   font-size: 21px;
   font-weight: 500;
