@@ -16,7 +16,7 @@ body {
 }
 
 .link-color {
-  color: #65D5BA !important;
+  color: #1f7a66 !important;
 }
 
 blockquote {
@@ -24,7 +24,7 @@ blockquote {
 }
 
 a {
-  color:#65D5BA;
+  color:#1f7a66;
   cursor: pointer !important;
   pointer-events: auto;
 }
@@ -167,7 +167,7 @@ h2  {
 }
 
 .tabs .tab a {
-  color:#65D5BA;
+  color:#1f7a66;
 }
 
 .tabs .tab a:hover {
@@ -629,7 +629,7 @@ nav.site-nav ul li a {
 }
 nav.site-nav ul li a:hover {
   background: transparent;
-  color: #3a9e86;
+  color: #1f7a66;
 }
 
 .page-section {
@@ -737,7 +737,7 @@ h2.section-title {
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #3a9e86;
+  color: #1f7a66;
   margin-top: 12px;
 }
 .case-study dd {
@@ -759,6 +759,7 @@ h2.section-title {
 }
 .role-logo {
   width: 140px;
+  height: auto;
   flex-shrink: 0;
   margin-top: 6px;
 }
@@ -780,7 +781,7 @@ a.prior-card .large-text {
   display: block;
 }
 a:focus-visible {
-  outline: 3px solid #3a9e86;
+  outline: 3px solid #1f7a66;
   outline-offset: 3px;
 }
 
@@ -831,5 +832,80 @@ a:focus-visible {
   }
   .hero-name {
     margin-top: 0;
+  }
+}
+
+/* Accessible link color (#1f7a66 is 5.2:1 on white, WCAG AA). Underline in-text links so they don't rely on color alone. */
+.about-copy a, .case-study dd a, .role p a, .pub-meta a, .section-intro a, .site-footer a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+main:focus {
+  outline: none;
+}
+
+.subsection-title {
+  font-size: 24px;
+  font-weight: 500;
+  margin: 48px 0 0;
+}
+.role h4 {
+  font-size: 22px;
+  font-weight: 500;
+  margin: 0 0 4px;
+}
+.role-logo-small {
+  width: 56px;
+  height: auto;
+  margin-left: 42px;
+  margin-right: 42px;
+}
+
+.pub-list {
+  margin: 24px 0 0;
+  padding: 0;
+  max-width: 48em;
+}
+.pub-list li {
+  list-style: none;
+  padding: 16px 0;
+  border-bottom: 1px solid #e3e3e3;
+}
+.pub-list li:first-child {
+  padding-top: 0;
+}
+.pub-list h3 {
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.4;
+  margin: 0 0 6px;
+}
+.pub-meta {
+  color: #555;
+  font-size: 16px;
+  margin: 0;
+}
+#pub-sound {
+  scroll-margin-top: 24px;
+}
+
+.site-footer {
+  margin-top: 64px;
+  padding: 24px 0 40px;
+  border-top: 1px solid #e3e3e3;
+  color: #555;
+  font-size: 15px;
+}
+.site-footer p {
+  margin: 0;
+}
+
+@media only screen and (max-width: 600px) {
+  .role-logo-small {
+    margin-left: 0;
+    margin-right: 0;
+  }
+  nav.site-nav ul li {
+    margin: 0 16px 8px 0;
   }
 }
