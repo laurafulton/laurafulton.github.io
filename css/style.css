@@ -912,24 +912,37 @@ main:focus {
 }
 
 /* ================= Corgi journey (home page only) =================
-   Progressive enhancement. Base styles below give a static, fully readable trail.
-   js/journey.js adds .has-trail (drawn SVG trail + corgi) and, unless reduced motion
-   is preferred, .journey-on (scroll-linked walk and section fade-ins). Only transform
-   and opacity are animated. */
+   A quiet guide: a thin dotted trail in a narrow left rail, a paw print and numbered
+   badge at each stop, and two large corgis (standing at the start, sitting at Contact).
+   Content stays in one reading column and never overlaps the rail.
+   Progressive enhancement: base styles are static and fully readable. js/journey.js adds
+   .has-trail (curved SVG trail) and, unless reduced motion is preferred, .journey-on
+   (trail draws with scroll, sections fade in). Only transform and opacity animate. */
 .journey {
-  --gutter: 128px;
-  --marker: 30px;
+  --rail: 56px;
+  --rail-gap: 28px;
+  --badge: 26px;
+  --trail: #b4e0d4;
   position: relative;
-  padding-left: calc(var(--gutter) + 12px);
+  padding-left: calc(var(--rail) + var(--rail-gap));
 }
-/* Static trail for no-JS: a dotted line down the gutter */
+.journey > * {
+  max-width: 820px;
+}
+/* On wide screens the rail sits in the page margin, so content lines up with About */
+@media only screen and (min-width: 993px) {
+  .journey {
+    margin-left: calc(-1 * (var(--rail) + var(--rail-gap)));
+  }
+}
+/* Static trail (no JS): a thin dotted line centred in the rail */
 .journey::before {
   content: "";
   position: absolute;
-  top: 56px;
-  bottom: 0;
-  left: calc(var(--gutter) / 2 - 1.5px);
-  border-left: 3px dotted #8fcfbe;
+  top: 24px;
+  bottom: 40px;
+  left: calc(var(--rail) / 2 - 1px);
+  border-left: 2px dotted var(--trail);
 }
 .journey.has-trail::before {
   display: none;
@@ -939,14 +952,12 @@ main:focus {
   top: 0;
   left: 0;
   bottom: 0;
-  width: var(--gutter);
+  width: var(--rail);
   pointer-events: none;
-  z-index: 0;
 }
 .journey > section,
 .journey .stop {
   position: relative;
-  z-index: 1;
 }
 .trail-clip {
   position: absolute;
@@ -958,173 +969,204 @@ main:focus {
 .trail-inner,
 .trail-svg {
   display: block;
-  overflow: visible;
 }
 .trail-path {
   fill: none;
-  stroke: #8fcfbe;
-  stroke-width: 4;
+  stroke: var(--trail);
+  stroke-width: 2.5;
   stroke-linecap: round;
-  stroke-dasharray: 0.1 11;
+  stroke-dasharray: 0.1 7;
 }
 
-/* Stop markers: numbered circles in the gutter, level with each stop's heading */
+/* Stop markers: paw print above a numbered badge, centred on the rail and level with the heading */
 .stop {
-  padding-top: 48px;
-}
-#research .stop:first-of-type {
-  padding-top: 16px;
+  padding-top: 40px;
 }
 .stop-marker {
   position: absolute;
-  left: calc(var(--gutter) / -2 - 12px - var(--marker) / 2);
-  top: calc(48px + 18px - var(--marker) / 2);
-  width: var(--marker);
-  height: var(--marker);
+  left: calc(-1 * var(--rail-gap) - var(--rail) / 2 - var(--badge) / 2);
+  top: calc(40px + 18px - var(--badge) / 2 - 23px);
+  width: var(--badge);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  z-index: 1;
+}
+#research .stop > .stop-marker {
+  top: calc(40px + 16px - var(--badge) / 2 - 23px);
+}
+.stop-marker .paw {
+  width: 17px;
+  height: 17px;
+  color: #6cc3ac;
+  background: #fff;
+  box-shadow: 0 0 0 3px #fff;
+  border-radius: 50%;
+}
+.stop-marker .stop-badge {
+  width: var(--badge);
+  height: var(--badge);
   border-radius: 50%;
   background: #1f7a66;
   color: #fff;
-  font-size: 15px;
+  font-size: 13px;
   font-weight: 600;
-  line-height: var(--marker);
+  line-height: var(--badge);
   text-align: center;
-  z-index: 2;
+  box-shadow: 0 0 0 4px #fff;
 }
-#research .stop:first-of-type > .stop-marker {
-  top: calc(16px + 15px - var(--marker) / 2);
-}
-#research .stop > .stop-marker {
-  top: calc(48px + 15px - var(--marker) / 2);
-}
-.stop-end svg {
-  vertical-align: middle;
-  margin-top: -3px;
+.stop-marker .stop-badge-end {
+  font-size: 9px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
 }
 .stop-title {
-  font-size: 26px;
+  font-size: 24px;
   font-weight: 500;
   margin: 0 0 4px;
 }
 .stop .section-intro {
-  margin-top: 8px;
+  margin: 6px 0 20px;
+}
+#research > .section-intro {
+  margin-bottom: 0;
 }
 
-/* Corgi */
-.corgi {
-  display: none;
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 72px;
-  height: 52px;
-  z-index: 3;
-  will-change: transform;
+/* Large corgis */
+.journey-start {
+  padding-top: 32px;
 }
-.journey.has-trail .corgi {
+.corgi-figure {
   display: block;
+  width: 260px;
+  max-width: 70%;
+  height: auto;
 }
-.corgi-flip {
+.corgi-sitting {
+  width: 230px;
+  margin-top: 24px;
+}
+
+/* Single-column cards: image left, text right, always in the same order */
+.journey .case-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.journey .case-study {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  column-gap: 24px;
+  align-items: start;
+  padding: 20px;
+  border-top-width: 1px;
+  border-left: 4px solid #65D5BA;
+}
+.journey .case-photo {
+  grid-row: 1 / span 3;
   width: 100%;
-  height: 100%;
-  transition: transform 0.25s ease;
+  margin: 0;
+  border: 0;
+  border-radius: 6px;
 }
-.corgi-svg {
+.journey .case-study h4 {
+  margin: 0 0 4px;
+}
+.journey .case-study dt:first-child {
+  margin-top: 4px;
+}
+.tag-list {
+  margin-top: 4px;
+}
+
+.media-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+a.media-card {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  column-gap: 24px;
+  align-items: start;
+  padding: 16px;
+  border: 1px solid #e3e3e3;
+  border-radius: 8px;
+  color: #212121;
+}
+a.media-card:hover {
+  border-color: #8fcfbe;
+}
+a.media-card img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 4px;
+}
+.media-card-text {
+  font-size: 16px;
+  line-height: 1.55;
+}
+.media-card-title {
   display: block;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-.corgi-walk,
-.corgi-sit {
-  transition: opacity 0.3s ease;
-}
-.corgi-sit,
-.corgi.is-sitting .corgi-walk {
-  opacity: 0;
-}
-.corgi.is-sitting .corgi-sit {
-  opacity: 1;
-}
-.corgi .leg,
-.corgi .corgi-tail {
-  transform-box: fill-box;
-  transform-origin: 50% 15%;
-}
-.corgi .corgi-tail {
-  transform-origin: 100% 50%;
-}
-.corgi.is-walking .leg-a {
-  animation: corgi-step 0.36s ease-in-out infinite alternate;
-}
-.corgi.is-walking .leg-b {
-  animation: corgi-step 0.36s ease-in-out infinite alternate-reverse;
-}
-.corgi.is-walking .corgi-walk {
-  animation: corgi-bob 0.18s ease-in-out infinite alternate;
-}
-.corgi.is-paused .corgi-tail {
-  animation: corgi-wag 0.3s ease-in-out infinite alternate;
-}
-.journey-art.is-offscreen .corgi * {
-  animation-play-state: paused !important;
-}
-@keyframes corgi-step {
-  from { transform: rotate(22deg); }
-  to   { transform: rotate(-22deg); }
-}
-@keyframes corgi-bob {
-  from { transform: translateY(0); }
-  to   { transform: translateY(-1.5px); }
-}
-@keyframes corgi-wag {
-  from { transform: rotate(-18deg); }
-  to   { transform: rotate(18deg); }
+  font-size: 19px;
+  font-weight: 500;
+  margin-bottom: 4px;
+  color: #1f7a66;
 }
 
 /* Section fade-ins, only while the motion version is running */
 .journey-on .stop > .stop-body {
   opacity: 0;
-  transform: translate3d(0, 24px, 0);
-  transition: opacity 0.6s ease, transform 0.6s ease;
+  transform: translate3d(0, 16px, 0);
+  transition: opacity 0.5s ease, transform 0.5s ease;
 }
 .journey-on .stop.is-revealed > .stop-body {
   opacity: 1;
   transform: none;
 }
+.journey-on .stop-marker {
+  opacity: 0.35;
+  transition: opacity 0.4s ease;
+}
+.journey-on .stop-marker.is-reached {
+  opacity: 1;
+}
 
 /* Bagpipes and Community */
 .community {
-  display: flex;
-  gap: 32px;
-  align-items: flex-start;
-  margin-top: 24px;
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  column-gap: 24px;
+  align-items: start;
+  margin-top: 20px;
 }
 .community-photo {
-  flex: 0 0 300px;
   margin: 0;
 }
 .community-photo img {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 8px;
+  border-radius: 6px;
 }
 .community-photo figcaption {
-  margin-top: 8px;
+  margin-top: 6px;
   font-size: 14px;
   color: #666;
 }
 .community-copy h3 {
-  font-size: 22px;
+  font-size: 20px;
   font-weight: 500;
-  margin: 0 0 8px;
+  margin: 0 0 6px;
 }
-.community-copy h3 + p,
-.community-copy p + h3 {
-  margin-top: 0;
+.community-copy p {
+  margin: 0 0 12px;
 }
 .community-copy p + h3 {
-  margin-top: 28px;
+  margin-top: 20px;
 }
 .community-copy p,
 .plain-list li {
@@ -1140,48 +1182,60 @@ main:focus {
   margin-bottom: 4px;
 }
 
-@media only screen and (max-width: 600px) {
+@media only screen and (max-width: 700px) {
   .journey {
-    --gutter: 44px;
-    --marker: 26px;
-    margin-right: 0;
+    --rail: 26px;
+    --rail-gap: 14px;
+    --badge: 22px;
   }
-  .stop-marker {
-    font-size: 13px;
+  .stop-marker .stop-badge {
+    font-size: 11px;
   }
-  .corgi {
-    width: 46px;
-    height: 33px;
+  .stop-marker .stop-badge-end {
+    font-size: 7px;
+  }
+  .stop-marker .paw {
+    width: 14px;
+    height: 14px;
   }
   .stop-title {
-    font-size: 23px;
+    font-size: 21px;
   }
+  .journey .case-study,
+  a.media-card,
   .community {
-    flex-direction: column;
+    grid-template-columns: 1fr;
   }
+  .journey .case-photo,
+  a.media-card img,
   .community-photo {
-    flex-basis: auto;
-    max-width: 320px;
+    margin-bottom: 14px;
+  }
+  .journey .case-study {
+    padding: 16px;
+  }
+  .corgi-figure {
+    width: 200px;
+  }
+  .corgi-sitting {
+    width: 180px;
   }
 }
 
-/* Belt and braces: never hide or move anything when reduced motion is preferred, or when printing */
+/* Never hide or move anything when reduced motion is preferred, or when printing */
 @media (prefers-reduced-motion: reduce) {
-  .journey-on .stop > .stop-body {
+  .journey-on .stop > .stop-body,
+  .journey-on .stop-marker {
     opacity: 1;
     transform: none;
     transition: none;
-  }
-  .corgi *,
-  .corgi-flip {
-    animation: none !important;
-    transition: none !important;
   }
 }
 @media print {
   .journey-art,
   .journey::before,
-  .stop-marker {
+  .stop-marker,
+  .corgi-figure {
     display: none;
   }
   .journey {

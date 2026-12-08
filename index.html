@@ -99,60 +99,19 @@
   </section>
 
   <!-- ============ JOURNEY ============
-       A corgi walks a trail past six stops, then sits at Contact.
-       Enhancement only: js/journey.js draws the trail and moves the corgi. Without JavaScript, or with
-       reduced motion, every section is fully visible and the trail is static. -->
+       A dotted trail in the left rail runs past six stops, from a standing corgi to a sitting corgi
+       at Contact. Enhancement only: js/journey.js draws the trail as you scroll. Without JavaScript,
+       or with reduced motion, every section is fully visible and the trail is static. -->
   <div class="journey" id="journey">
     <div class="journey-art" aria-hidden="true">
       <div class="trail-clip"><div class="trail-inner">
         <svg class="trail-svg" focusable="false"><path class="trail-path" d=""/></svg>
       </div></div>
-      <!-- Placeholder corgi illustration (drawn in code, not from the repo). Swap for final art anytime;
-           keep the walk/sit groups and the .leg / .corgi-tail class names so the animation still works. -->
-      <div class="corgi is-sitting">
-        <div class="corgi-flip">
-          <svg class="corgi-svg" viewBox="0 0 100 72" focusable="false">
-            <g class="corgi-walk">
-              <g class="corgi-tail"><circle cx="10" cy="34" r="6" fill="#d9822f"/></g>
-              <g class="leg leg-a"><rect x="17" y="48" width="8" height="18" rx="4" fill="#b5651f"/></g>
-              <g class="leg leg-b"><rect x="59" y="48" width="8" height="18" rx="4" fill="#b5651f"/></g>
-              <rect x="10" y="28" width="66" height="25" rx="12.5" fill="#e08a3c"/>
-              <ellipse cx="44" cy="49" rx="24" ry="5" fill="#fff4e6"/>
-              <g class="leg leg-b"><rect x="26" y="48" width="8" height="18" rx="4" fill="#e08a3c"/><ellipse cx="30" cy="64" rx="4.6" ry="2.6" fill="#fff4e6"/></g>
-              <g class="leg leg-a"><rect x="67" y="48" width="8" height="18" rx="4" fill="#e08a3c"/><ellipse cx="71" cy="64" rx="4.6" ry="2.6" fill="#fff4e6"/></g>
-              <ellipse cx="72" cy="42" rx="9" ry="10" fill="#fff4e6"/>
-              <rect x="68" y="27" width="5" height="17" rx="2.5" fill="#1f7a66" transform="rotate(-18 70 35)"/>
-              <path d="M71 22 L73 3 L83 16 Z" fill="#e08a3c"/><path d="M73.5 17 L74.5 8 L79.5 15 Z" fill="#f4b29a"/>
-              <path d="M82 15 L91 2 L93 20 Z" fill="#e08a3c"/><path d="M85 15 L90.5 7 L91.5 17 Z" fill="#f4b29a"/>
-              <circle cx="81" cy="25" r="12.5" fill="#e08a3c"/>
-              <path d="M78 15 Q81 22 79 30 L88 34 Q84 24 82 14 Z" fill="#fff4e6"/>
-              <ellipse cx="89" cy="31" rx="9" ry="6" fill="#fff4e6"/>
-              <circle cx="97" cy="29.5" r="2.7" fill="#2b2b2b"/>
-              <circle cx="85" cy="22.5" r="2" fill="#2b2b2b"/>
-              <path d="M91 35 Q93.5 37 96 34.5" stroke="#2b2b2b" stroke-width="1.2" fill="none" stroke-linecap="round"/>
-            </g>
-            <g class="corgi-sit">
-              <circle cx="16" cy="62" r="5.5" fill="#d9822f"/>
-              <circle cx="30" cy="53" r="14" fill="#e08a3c"/>
-              <rect x="22" y="30" width="44" height="24" rx="12" fill="#e08a3c" transform="rotate(-38 30 50)"/>
-              <ellipse cx="36" cy="66" rx="9" ry="3.4" fill="#fff4e6"/>
-              <rect x="49" y="40" width="8" height="26" rx="4" fill="#b5651f"/>
-              <ellipse cx="58" cy="40" rx="10" ry="12" fill="#fff4e6"/>
-              <rect x="57" y="40" width="8" height="26" rx="4" fill="#e08a3c"/><ellipse cx="61" cy="64" rx="4.6" ry="2.6" fill="#fff4e6"/>
-              <rect x="52" y="21" width="5" height="17" rx="2.5" fill="#1f7a66" transform="rotate(-18 54 29)"/>
-              <path d="M55 16 L57 -3 L67 10 Z" fill="#e08a3c"/><path d="M57.5 11 L58.5 2 L63.5 9 Z" fill="#f4b29a"/>
-              <path d="M66 9 L75 -4 L77 14 Z" fill="#e08a3c"/><path d="M69 9 L74.5 1 L75.5 11 Z" fill="#f4b29a"/>
-              <circle cx="65" cy="19" r="12.5" fill="#e08a3c"/>
-              <path d="M62 9 Q65 16 63 24 L72 28 Q68 18 66 8 Z" fill="#fff4e6"/>
-              <ellipse cx="73" cy="25" rx="9" ry="6" fill="#fff4e6"/>
-              <circle cx="81" cy="23.5" r="2.7" fill="#2b2b2b"/>
-              <circle cx="69" cy="16.5" r="2" fill="#2b2b2b"/>
-              <path d="M75 29 Q77.5 31 80 28.5" stroke="#2b2b2b" stroke-width="1.2" fill="none" stroke-linecap="round"/>
-            </g>
-          </svg>
-        </div>
-      </div>
     </div>
+
+  <div class="journey-start">
+    <img class="corgi-figure corgi-standing" src="img/journey/corgi-standing.png" alt="" width="640" height="546">
+  </div>
 
   <!-- ============ RESEARCH HIGHLIGHTS (stops 1–3) ============ -->
   <section id="research" class="page-section journey-intro" aria-labelledby="research-title">
@@ -162,7 +121,7 @@
     <p class="section-intro">Selected work from Google Wearables, outlined by problem, methods, and impact.</p>
 
     <section id="sound-audio" class="stop" aria-labelledby="sound-audio-title">
-    <span class="stop-marker" aria-hidden="true">1</span>
+    <span class="stop-marker" aria-hidden="true"><svg class="paw" viewBox="0 0 24 24" focusable="false"><g fill="currentColor"><ellipse cx="12" cy="16" rx="5.2" ry="4.4"/><circle cx="5.5" cy="10" r="2.3"/><circle cx="9.5" cy="6" r="2.3"/><circle cx="14.5" cy="6" r="2.3"/><circle cx="18.5" cy="10" r="2.3"/></g></svg><span class="stop-badge">1</span></span>
       <div class="stop-body">
         <h3 class="stop-title" id="sound-audio-title">Sound and Audio Research</h3>
         <p class="section-intro">Voice and noise control research, from discovery to field studies.</p>
@@ -179,7 +138,7 @@
           <dt>Impact</dt>
           <dd>Informed voice and noise control direction for Wearables, and built on methods from <a href="#pub-sound">Sound as an Interface</a>, a paper on evaluating voice user interface experiences in various contexts.</dd>
         </dl>
-        <div class="chip">Voice Interfaces</div><div class="chip">Field Research</div><div class="chip">Audio</div>
+        <div class="tag-list"><div class="chip">Voice Interfaces</div><div class="chip">Field Research</div><div class="chip">Audio</div></div>
       </article>
 
         </div>
@@ -187,7 +146,7 @@
     </section>
 
     <section id="wearables" class="stop" aria-labelledby="wearables-title">
-    <span class="stop-marker" aria-hidden="true">2</span>
+    <span class="stop-marker" aria-hidden="true"><svg class="paw" viewBox="0 0 24 24" focusable="false"><g fill="currentColor"><ellipse cx="12" cy="16" rx="5.2" ry="4.4"/><circle cx="5.5" cy="10" r="2.3"/><circle cx="9.5" cy="6" r="2.3"/><circle cx="14.5" cy="6" r="2.3"/><circle cx="18.5" cy="10" r="2.3"/></g></svg><span class="stop-badge">2</span></span>
       <div class="stop-body">
         <h3 class="stop-title" id="wearables-title">Wearables</h3>
         <p class="section-intro">Research for Pixel Buds and Pixel Watch, from concept testing to go-to-market claims.</p>
@@ -204,7 +163,7 @@
           <dt>Impact</dt>
           <dd>Adopted by design teams for rapid concept testing for iteration, validation, and exploratory learning.</dd>
         </dl>
-        <div class="chip">Research Operations</div><div class="chip">Concept Testing</div><div class="chip">Study Templates</div>
+        <div class="tag-list"><div class="chip">Research Operations</div><div class="chip">Concept Testing</div><div class="chip">Study Templates</div></div>
       </article>
 
       <article class="case-study">
@@ -218,7 +177,7 @@
           <dt>Impact</dt>
           <dd>Findings became launch claims for Pixel Buds Pro 2 in the Made by Google 2024 keynote: preferred 2-to-1 for comfort, and a fit twice as secure as leading premium earbuds. The study design and process were templatized and supported research claims that made it into launch material for the Fitbit Air in 2026.</dd>
         </dl>
-        <div class="chip">Claims Research</div><div class="chip">Go-to-Market</div><div class="chip">Quantitative Research</div>
+        <div class="tag-list"><div class="chip">Claims Research</div><div class="chip">Go-to-Market</div><div class="chip">Quantitative Research</div></div>
       </article>
 
       <article class="case-study">
@@ -232,7 +191,7 @@
           <dt>Impact</dt>
           <dd>Focused the UX roadmap on the top 10 percent of user journeys, and helped a UX design team building interactive experiences for a new wearable home in on those journeys for prototyping.</dd>
         </dl>
-        <div class="chip">Survey Design</div><div class="chip">Quantitative Research</div><div class="chip">Design Strategy</div>
+        <div class="tag-list"><div class="chip">Survey Design</div><div class="chip">Quantitative Research</div><div class="chip">Design Strategy</div></div>
       </article>
 
       <article class="case-study">
@@ -246,7 +205,7 @@
           <dt>Impact</dt>
           <dd>The Japan research led to an additional fit SKU and 90 percent satisfaction among target users, and built an international research pipeline for product decisions outside the US.</dd>
         </dl>
-        <div class="chip">International Research</div><div class="chip">Anthropometrics</div><div class="chip">User Journeys</div>
+        <div class="tag-list"><div class="chip">International Research</div><div class="chip">Anthropometrics</div><div class="chip">User Journeys</div></div>
       </article>
 
       <article class="case-study">
@@ -260,7 +219,7 @@
           <dt>Impact</dt>
           <dd>Resulted in a <a href="https://www.tdcommons.org/cgi/viewcontent.cgi?article=5843&amp;context=dpubs_series" target="_blank" rel="noopener">defensive patent publication</a> on wrist-worn, single-handed interaction.</dd>
         </dl>
-        <div class="chip">Gesture Research</div><div class="chip">Accessibility</div><div class="chip">Patent</div>
+        <div class="tag-list"><div class="chip">Gesture Research</div><div class="chip">Accessibility</div><div class="chip">Patent</div></div>
       </article>
 
         </div>
@@ -268,7 +227,7 @@
     </section>
 
     <section id="accessibility" class="stop" aria-labelledby="accessibility-title">
-    <span class="stop-marker" aria-hidden="true">3</span>
+    <span class="stop-marker" aria-hidden="true"><svg class="paw" viewBox="0 0 24 24" focusable="false"><g fill="currentColor"><ellipse cx="12" cy="16" rx="5.2" ry="4.4"/><circle cx="5.5" cy="10" r="2.3"/><circle cx="9.5" cy="6" r="2.3"/><circle cx="14.5" cy="6" r="2.3"/><circle cx="18.5" cy="10" r="2.3"/></g></svg><span class="stop-badge">3</span></span>
       <div class="stop-body">
         <h3 class="stop-title" id="accessibility-title">Accessibility Co-Design</h3>
         <p class="section-intro">Co-design with blind and low vision, hard of hearing, and limited mobility participants.</p>
@@ -285,7 +244,7 @@
           <dt>Impact</dt>
           <dd>Defined accessibility research standards for Wearables. Pre-launch studies drove 9 TalkBack fixes, and research with hard of hearing and one-handed participants shaped the launched EQ controls and packaging.</dd>
         </dl>
-        <div class="chip">Accessibility</div><div class="chip">Co-Design</div><div class="chip">Inclusive Research</div>
+        <div class="tag-list"><div class="chip">Accessibility</div><div class="chip">Co-Design</div><div class="chip">Inclusive Research</div></div>
       </article>
 
         </div>
@@ -295,7 +254,7 @@
 
   <!-- ============ PUBLICATIONS (stop 4) ============ -->
   <section id="publications" class="page-section stop" aria-labelledby="publications-title">
-    <span class="stop-marker" aria-hidden="true">4</span>
+    <span class="stop-marker" aria-hidden="true"><svg class="paw" viewBox="0 0 24 24" focusable="false"><g fill="currentColor"><ellipse cx="12" cy="16" rx="5.2" ry="4.4"/><circle cx="5.5" cy="10" r="2.3"/><circle cx="9.5" cy="6" r="2.3"/><circle cx="14.5" cy="6" r="2.3"/><circle cx="18.5" cy="10" r="2.3"/></g></svg><span class="stop-badge">4</span></span>
     <div class="stop-body">
       <h2 class="section-title" id="publications-title">Publications</h2>
       <hr class="underline left">
@@ -322,7 +281,7 @@
 
   <!-- ============ TEACHING (stop 5) ============ -->
   <section id="teaching" class="page-section stop" aria-labelledby="teaching-title">
-    <span class="stop-marker" aria-hidden="true">5</span>
+    <span class="stop-marker" aria-hidden="true"><svg class="paw" viewBox="0 0 24 24" focusable="false"><g fill="currentColor"><ellipse cx="12" cy="16" rx="5.2" ry="4.4"/><circle cx="5.5" cy="10" r="2.3"/><circle cx="9.5" cy="6" r="2.3"/><circle cx="14.5" cy="6" r="2.3"/><circle cx="18.5" cy="10" r="2.3"/></g></svg><span class="stop-badge">5</span></span>
     <div class="stop-body">
       <h2 class="section-title" id="teaching-title">Teaching</h2>
       <hr class="underline left">
@@ -340,7 +299,7 @@
 
   <!-- ============ BAGPIPES AND COMMUNITY (stop 6) ============ -->
   <section id="community" class="page-section stop" aria-labelledby="community-title">
-    <span class="stop-marker" aria-hidden="true">6</span>
+    <span class="stop-marker" aria-hidden="true"><svg class="paw" viewBox="0 0 24 24" focusable="false"><g fill="currentColor"><ellipse cx="12" cy="16" rx="5.2" ry="4.4"/><circle cx="5.5" cy="10" r="2.3"/><circle cx="9.5" cy="6" r="2.3"/><circle cx="14.5" cy="6" r="2.3"/><circle cx="18.5" cy="10" r="2.3"/></g></svg><span class="stop-badge">6</span></span>
     <div class="stop-body">
       <h2 class="section-title" id="community-title">Bagpipes and Community</h2>
       <hr class="underline left">
@@ -417,76 +376,53 @@
     <hr class="underline left">
     <div class="clearfix"></div>
     <p class="section-intro">Graduate, research lab, and hackathon work.</p>
-
-    <div class="row center-align">
-      <a class="col l6 s12 card-hover prior-card" href="projects/xai.html">
-        <img src="img/gwap.png" alt="" class="responsive-img"><br><br>
-        <span class="left-align large-text">
-          <span class="xxx-large-text">Getting Playful with Explainable AI<br></span>
-          Computer vision game designed to teach people how image recognition works. First-authored ACM CHI paper.
-        </span>
+    <div class="media-list">
+      <a class="media-card" href="projects/xai.html">
+        <img src="img/gwap.png" alt="" loading="lazy">
+        <span class="media-card-text"><span class="media-card-title">Getting Playful with Explainable AI</span>
+          Computer vision game designed to teach people how image recognition works. First-authored ACM CHI paper.</span>
       </a>
-      <a class="col l6 s12 card-hover prior-card" href="projects/treehacks.html">
-        <img src="img/treehacks.png" alt="" class="responsive-img"><br><br>
-        <span class="left-align large-text">
-          <span class="xxx-large-text">Lucid Drums VR<br></span>
-          VR game using hand tracking and automatic beat recognition. Won “Most Creative Hack” out of 197 projects.
-        </span>
+      <a class="media-card" href="projects/treehacks.html">
+        <img src="img/treehacks.png" alt="" loading="lazy">
+        <span class="media-card-text"><span class="media-card-title">Lucid Drums VR</span>
+          VR game using hand tracking and automatic beat recognition. Won “Most Creative Hack” out of 197 projects.</span>
       </a>
-    </div>
-    <div class="row center-align">
-      <a class="col l6 s12 card-hover prior-card" href="projects/recipe.html">
-        <img src="img/cook.png.gif" alt="" class="responsive-img"><br><br>
-        <span class="left-align large-text">
-          <span class="xxx-large-text">Familiar Recipe Voice Assistant<br></span>
-          Google Assistant concept that captures family recipes and their associated memories, with screen and wearable interfaces.
-        </span>
+      <a class="media-card" href="projects/recipe.html">
+        <img src="img/cook.png.gif" alt="" loading="lazy">
+        <span class="media-card-text"><span class="media-card-title">Familiar Recipe Voice Assistant</span>
+          Google Assistant concept that captures family recipes and their associated memories, with screen and wearable interfaces.</span>
       </a>
-      <a class="col l6 s12 card-hover prior-card" href="projects/news.html">
-        <img src="img/nf.png" alt="" class="responsive-img"><br><br>
-        <span class="left-align large-text">
-          <span class="xxx-large-text">NewsFeel<br></span>
-          Facilitated research studies and designed an app to reduce cognitive load in finding diverse news and encourage empathy in discussion.
-        </span>
+      <a class="media-card" href="projects/news.html">
+        <img src="img/nf.png" alt="" loading="lazy">
+        <span class="media-card-text"><span class="media-card-title">NewsFeel</span>
+          Facilitated research studies and designed an app to reduce cognitive load in finding diverse news and encourage empathy in discussion.</span>
       </a>
-    </div>
-    <div class="row center-align">
-      <a class="col l6 s12 card-hover prior-card" href="projects/pet.html">
-        <img src="img/petadopthci.png" alt="" class="responsive-img"><br><br>
-        <span class="left-align large-text">
-          <span class="xxx-large-text">Service Design for Pit Bull Fostering<br></span>
-          Led service design research and created mobile-first prototypes to redesign a Pittsburgh nonprofit's fostering application.
-        </span>
+      <a class="media-card" href="projects/pet.html">
+        <img src="img/petadopthci.png" alt="" loading="lazy">
+        <span class="media-card-text"><span class="media-card-title">Service Design for Pit Bull Fostering</span>
+          Led service design research and created mobile-first prototypes to redesign a Pittsburgh nonprofit's fostering application.</span>
       </a>
-      <a class="col l6 s12 card-hover prior-card" href="projects/iotai.html">
-        <img src="img/hack2016.png" alt="" class="responsive-img"><br><br>
-        <span class="left-align large-text">
-          <span class="xxx-large-text">Emotion Recognition for Autism Therapy<br></span>
-          Led a team using facial emotion recognition to help therapists coach children with autism.
-        </span>
+      <a class="media-card" href="projects/iotai.html">
+        <img src="img/hack2016.png" alt="" loading="lazy">
+        <span class="media-card-text"><span class="media-card-title">Emotion Recognition for Autism Therapy</span>
+          Led a team using facial emotion recognition to help therapists coach children with autism.</span>
       </a>
-    </div>
-    <div class="row center-align">
-      <a class="col l6 s12 card-hover prior-card" href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5893941/" target="_blank" rel="noopener">
-        <img src="img/pennn.png" alt="" class="responsive-img"><br><br>
-        <span class="left-align large-text">
-          <span class="xxx-large-text">NSF Summer Research Fellow, University of Pennsylvania<br></span>
-          Nanopore research relevant to DNA sequencing. Co-authored work in ACS Nano and an APS journal. Plenary speaker at Harvard's National Collegiate Research Conference.
-        </span>
+      <a class="media-card" href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5893941/" target="_blank" rel="noopener">
+        <img src="img/pennn.png" alt="" loading="lazy">
+        <span class="media-card-text"><span class="media-card-title">NSF Summer Research Fellow, University of Pennsylvania</span>
+          Nanopore research relevant to DNA sequencing. Co-authored work in ACS Nano and an APS journal. Plenary speaker at Harvard's National Collegiate Research Conference.</span>
       </a>
-      <a class="col l6 s12 card-hover prior-card" href="https://www.researchgate.net/publication/309117708_Improvement_of_Rosetta_Biocomputing_Software_for_Canonical_Antibody_CDR_Loop_Prediction" target="_blank" rel="noopener">
-        <img src="img/jhuuu.png" alt="" class="responsive-img"><br><br>
-        <span class="left-align large-text">
-          <span class="xxx-large-text">Invited Researcher, Johns Hopkins University<br></span>
-          Improved Rosetta Commons software (C++, Python) for canonical antibody loop prediction, relevant to drug design.
-        </span>
+      <a class="media-card" href="https://www.researchgate.net/publication/309117708_Improvement_of_Rosetta_Biocomputing_Software_for_Canonical_Antibody_CDR_Loop_Prediction" target="_blank" rel="noopener">
+        <img src="img/jhuuu.png" alt="" loading="lazy">
+        <span class="media-card-text"><span class="media-card-title">Invited Researcher, Johns Hopkins University</span>
+          Improved Rosetta Commons software (C++, Python) for canonical antibody loop prediction, relevant to drug design.</span>
       </a>
     </div>
   </section>
 
   <!-- ============ CONTACT (end of the trail) ============ -->
   <section id="contact" class="page-section stop stop-final" aria-labelledby="contact-title">
-    <span class="stop-marker stop-end" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" focusable="false"><g fill="currentColor"><ellipse cx="12" cy="16" rx="5.2" ry="4.4"/><circle cx="5.5" cy="10" r="2.3"/><circle cx="9.5" cy="6" r="2.3"/><circle cx="14.5" cy="6" r="2.3"/><circle cx="18.5" cy="10" r="2.3"/></g></svg></span>
+    <span class="stop-marker stop-end" aria-hidden="true"><svg class="paw" viewBox="0 0 24 24" focusable="false"><g fill="currentColor"><ellipse cx="12" cy="16" rx="5.2" ry="4.4"/><circle cx="5.5" cy="10" r="2.3"/><circle cx="9.5" cy="6" r="2.3"/><circle cx="14.5" cy="6" r="2.3"/><circle cx="18.5" cy="10" r="2.3"/></g></svg><span class="stop-badge stop-badge-end">End</span></span>
     <div class="stop-body">
     <h2 class="section-title" id="contact-title">Contact</h2>
     <hr class="underline left">
@@ -497,6 +433,7 @@
       <a href="#publications">Publications</a>
     </p>
     </div>
+    <img class="corgi-figure corgi-sitting" src="img/journey/corgi-sitting.png" alt="" width="564" height="640" loading="lazy">
   </section>
   </div>
 
