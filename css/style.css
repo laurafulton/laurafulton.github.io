@@ -1000,7 +1000,7 @@ main:focus {
   left: 0;
   width: var(--corgi-w);
   height: var(--corgi-h);
-  z-index: 2;
+  z-index: 4; /* walks in front of the badges it passes */
   will-change: transform;
 }
 .journey.has-trail .rail-corgi {
