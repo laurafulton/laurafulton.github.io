@@ -723,7 +723,8 @@ h2.section-title {
   margin: -24px -24px 20px;
   border-bottom: 1px solid #e3e3e3;
 }
-.case-study h3 {
+.case-study h3,
+.case-study h4 {
   font-size: 21px;
   font-weight: 500;
   line-height: 1.35;
@@ -836,7 +837,7 @@ a:focus-visible {
 }
 
 /* Accessible link color (#1f7a66 is 5.2:1 on white, WCAG AA). Underline in-text links so they don't rely on color alone. */
-.about-copy a, .case-study dd a, .role p a, .pub-meta a, .section-intro a, .site-footer a {
+.about-copy a, .case-study dd a, .role p a, .pub-meta a, .section-intro a, .site-footer a, .community-copy a {
   text-decoration: underline;
   text-underline-offset: 2px;
 }
@@ -907,5 +908,287 @@ main:focus {
   }
   nav.site-nav ul li {
     margin: 0 16px 8px 0;
+  }
+}
+
+/* ================= Corgi journey (home page only) =================
+   Progressive enhancement. Base styles below give a static, fully readable trail.
+   js/journey.js adds .has-trail (drawn SVG trail + corgi) and, unless reduced motion
+   is preferred, .journey-on (scroll-linked walk and section fade-ins). Only transform
+   and opacity are animated. */
+.journey {
+  --gutter: 128px;
+  --marker: 30px;
+  position: relative;
+  padding-left: calc(var(--gutter) + 12px);
+}
+/* Static trail for no-JS: a dotted line down the gutter */
+.journey::before {
+  content: "";
+  position: absolute;
+  top: 56px;
+  bottom: 0;
+  left: calc(var(--gutter) / 2 - 1.5px);
+  border-left: 3px dotted #8fcfbe;
+}
+.journey.has-trail::before {
+  display: none;
+}
+.journey-art {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: var(--gutter);
+  pointer-events: none;
+  z-index: 0;
+}
+.journey > section,
+.journey .stop {
+  position: relative;
+  z-index: 1;
+}
+.trail-clip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  overflow: hidden;
+}
+.trail-inner,
+.trail-svg {
+  display: block;
+  overflow: visible;
+}
+.trail-path {
+  fill: none;
+  stroke: #8fcfbe;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 0.1 11;
+}
+
+/* Stop markers: numbered circles in the gutter, level with each stop's heading */
+.stop {
+  padding-top: 48px;
+}
+#research .stop:first-of-type {
+  padding-top: 16px;
+}
+.stop-marker {
+  position: absolute;
+  left: calc(var(--gutter) / -2 - 12px - var(--marker) / 2);
+  top: calc(48px + 18px - var(--marker) / 2);
+  width: var(--marker);
+  height: var(--marker);
+  border-radius: 50%;
+  background: #1f7a66;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: var(--marker);
+  text-align: center;
+  z-index: 2;
+}
+#research .stop:first-of-type > .stop-marker {
+  top: calc(16px + 15px - var(--marker) / 2);
+}
+#research .stop > .stop-marker {
+  top: calc(48px + 15px - var(--marker) / 2);
+}
+.stop-end svg {
+  vertical-align: middle;
+  margin-top: -3px;
+}
+.stop-title {
+  font-size: 26px;
+  font-weight: 500;
+  margin: 0 0 4px;
+}
+.stop .section-intro {
+  margin-top: 8px;
+}
+
+/* Corgi */
+.corgi {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 72px;
+  height: 52px;
+  z-index: 3;
+  will-change: transform;
+}
+.journey.has-trail .corgi {
+  display: block;
+}
+.corgi-flip {
+  width: 100%;
+  height: 100%;
+  transition: transform 0.25s ease;
+}
+.corgi-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.corgi-walk,
+.corgi-sit {
+  transition: opacity 0.3s ease;
+}
+.corgi-sit,
+.corgi.is-sitting .corgi-walk {
+  opacity: 0;
+}
+.corgi.is-sitting .corgi-sit {
+  opacity: 1;
+}
+.corgi .leg,
+.corgi .corgi-tail {
+  transform-box: fill-box;
+  transform-origin: 50% 15%;
+}
+.corgi .corgi-tail {
+  transform-origin: 100% 50%;
+}
+.corgi.is-walking .leg-a {
+  animation: corgi-step 0.36s ease-in-out infinite alternate;
+}
+.corgi.is-walking .leg-b {
+  animation: corgi-step 0.36s ease-in-out infinite alternate-reverse;
+}
+.corgi.is-walking .corgi-walk {
+  animation: corgi-bob 0.18s ease-in-out infinite alternate;
+}
+.corgi.is-paused .corgi-tail {
+  animation: corgi-wag 0.3s ease-in-out infinite alternate;
+}
+.journey-art.is-offscreen .corgi * {
+  animation-play-state: paused !important;
+}
+@keyframes corgi-step {
+  from { transform: rotate(22deg); }
+  to   { transform: rotate(-22deg); }
+}
+@keyframes corgi-bob {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-1.5px); }
+}
+@keyframes corgi-wag {
+  from { transform: rotate(-18deg); }
+  to   { transform: rotate(18deg); }
+}
+
+/* Section fade-ins, only while the motion version is running */
+.journey-on .stop > .stop-body {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.journey-on .stop.is-revealed > .stop-body {
+  opacity: 1;
+  transform: none;
+}
+
+/* Bagpipes and Community */
+.community {
+  display: flex;
+  gap: 32px;
+  align-items: flex-start;
+  margin-top: 24px;
+}
+.community-photo {
+  flex: 0 0 300px;
+  margin: 0;
+}
+.community-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+.community-photo figcaption {
+  margin-top: 8px;
+  font-size: 14px;
+  color: #666;
+}
+.community-copy h3 {
+  font-size: 22px;
+  font-weight: 500;
+  margin: 0 0 8px;
+}
+.community-copy h3 + p,
+.community-copy p + h3 {
+  margin-top: 0;
+}
+.community-copy p + h3 {
+  margin-top: 28px;
+}
+.community-copy p,
+.plain-list li {
+  font-size: 17px;
+  line-height: 1.6;
+}
+.plain-list {
+  margin: 0;
+  padding-left: 20px;
+}
+.plain-list li {
+  list-style: disc;
+  margin-bottom: 4px;
+}
+
+@media only screen and (max-width: 600px) {
+  .journey {
+    --gutter: 44px;
+    --marker: 26px;
+    margin-right: 0;
+  }
+  .stop-marker {
+    font-size: 13px;
+  }
+  .corgi {
+    width: 46px;
+    height: 33px;
+  }
+  .stop-title {
+    font-size: 23px;
+  }
+  .community {
+    flex-direction: column;
+  }
+  .community-photo {
+    flex-basis: auto;
+    max-width: 320px;
+  }
+}
+
+/* Belt and braces: never hide or move anything when reduced motion is preferred, or when printing */
+@media (prefers-reduced-motion: reduce) {
+  .journey-on .stop > .stop-body {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .corgi *,
+  .corgi-flip {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media print {
+  .journey-art,
+  .journey::before,
+  .stop-marker {
+    display: none;
+  }
+  .journey {
+    padding-left: 0;
+  }
+  .journey-on .stop > .stop-body {
+    opacity: 1;
+    transform: none;
   }
 }

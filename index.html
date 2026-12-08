@@ -87,11 +87,6 @@
           Previously Product Manager at Electronic Arts, Engineering Program Manager Intern on the Siri Speech team at Apple,
           and Product Design and Engineering Intern at Microsoft.
         </p>
-        <p>
-          Longtime advocate for women in STEM, including as a reviewer for the Grace Hopper Celebration, a volunteer with
-          IEEE Women in Engineering, a Microsoft YouthSpark Ambassador, and co-founder of She Innovates, an all-female
-          hackathon at the University of Pittsburgh.
-        </p>
       </div>
       <div class="col s12 l5">
         <img src="img/headshot.jpg" alt="Headshot of Laura Beth Fulton, smiling, in a navy blazer" width="800" height="800" class="responsive-img about-photo about-photo-desktop">
@@ -103,18 +98,104 @@
     </div>
   </section>
 
-  <!-- ============ RESEARCH HIGHLIGHTS ============ -->
-  <section id="research" class="page-section">
-    <h2 class="section-title">Research Highlights</h2>
+  <!-- ============ JOURNEY ============
+       A corgi walks a trail past six stops, then sits at Contact.
+       Enhancement only: js/journey.js draws the trail and moves the corgi. Without JavaScript, or with
+       reduced motion, every section is fully visible and the trail is static. -->
+  <div class="journey" id="journey">
+    <div class="journey-art" aria-hidden="true">
+      <div class="trail-clip"><div class="trail-inner">
+        <svg class="trail-svg" focusable="false"><path class="trail-path" d=""/></svg>
+      </div></div>
+      <!-- Placeholder corgi illustration (drawn in code, not from the repo). Swap for final art anytime;
+           keep the walk/sit groups and the .leg / .corgi-tail class names so the animation still works. -->
+      <div class="corgi is-sitting">
+        <div class="corgi-flip">
+          <svg class="corgi-svg" viewBox="0 0 100 72" focusable="false">
+            <g class="corgi-walk">
+              <g class="corgi-tail"><circle cx="10" cy="34" r="6" fill="#d9822f"/></g>
+              <g class="leg leg-a"><rect x="17" y="48" width="8" height="18" rx="4" fill="#b5651f"/></g>
+              <g class="leg leg-b"><rect x="59" y="48" width="8" height="18" rx="4" fill="#b5651f"/></g>
+              <rect x="10" y="28" width="66" height="25" rx="12.5" fill="#e08a3c"/>
+              <ellipse cx="44" cy="49" rx="24" ry="5" fill="#fff4e6"/>
+              <g class="leg leg-b"><rect x="26" y="48" width="8" height="18" rx="4" fill="#e08a3c"/><ellipse cx="30" cy="64" rx="4.6" ry="2.6" fill="#fff4e6"/></g>
+              <g class="leg leg-a"><rect x="67" y="48" width="8" height="18" rx="4" fill="#e08a3c"/><ellipse cx="71" cy="64" rx="4.6" ry="2.6" fill="#fff4e6"/></g>
+              <ellipse cx="72" cy="42" rx="9" ry="10" fill="#fff4e6"/>
+              <rect x="68" y="27" width="5" height="17" rx="2.5" fill="#1f7a66" transform="rotate(-18 70 35)"/>
+              <path d="M71 22 L73 3 L83 16 Z" fill="#e08a3c"/><path d="M73.5 17 L74.5 8 L79.5 15 Z" fill="#f4b29a"/>
+              <path d="M82 15 L91 2 L93 20 Z" fill="#e08a3c"/><path d="M85 15 L90.5 7 L91.5 17 Z" fill="#f4b29a"/>
+              <circle cx="81" cy="25" r="12.5" fill="#e08a3c"/>
+              <path d="M78 15 Q81 22 79 30 L88 34 Q84 24 82 14 Z" fill="#fff4e6"/>
+              <ellipse cx="89" cy="31" rx="9" ry="6" fill="#fff4e6"/>
+              <circle cx="97" cy="29.5" r="2.7" fill="#2b2b2b"/>
+              <circle cx="85" cy="22.5" r="2" fill="#2b2b2b"/>
+              <path d="M91 35 Q93.5 37 96 34.5" stroke="#2b2b2b" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+            </g>
+            <g class="corgi-sit">
+              <circle cx="16" cy="62" r="5.5" fill="#d9822f"/>
+              <circle cx="30" cy="53" r="14" fill="#e08a3c"/>
+              <rect x="22" y="30" width="44" height="24" rx="12" fill="#e08a3c" transform="rotate(-38 30 50)"/>
+              <ellipse cx="36" cy="66" rx="9" ry="3.4" fill="#fff4e6"/>
+              <rect x="49" y="40" width="8" height="26" rx="4" fill="#b5651f"/>
+              <ellipse cx="58" cy="40" rx="10" ry="12" fill="#fff4e6"/>
+              <rect x="57" y="40" width="8" height="26" rx="4" fill="#e08a3c"/><ellipse cx="61" cy="64" rx="4.6" ry="2.6" fill="#fff4e6"/>
+              <rect x="52" y="21" width="5" height="17" rx="2.5" fill="#1f7a66" transform="rotate(-18 54 29)"/>
+              <path d="M55 16 L57 -3 L67 10 Z" fill="#e08a3c"/><path d="M57.5 11 L58.5 2 L63.5 9 Z" fill="#f4b29a"/>
+              <path d="M66 9 L75 -4 L77 14 Z" fill="#e08a3c"/><path d="M69 9 L74.5 1 L75.5 11 Z" fill="#f4b29a"/>
+              <circle cx="65" cy="19" r="12.5" fill="#e08a3c"/>
+              <path d="M62 9 Q65 16 63 24 L72 28 Q68 18 66 8 Z" fill="#fff4e6"/>
+              <ellipse cx="73" cy="25" rx="9" ry="6" fill="#fff4e6"/>
+              <circle cx="81" cy="23.5" r="2.7" fill="#2b2b2b"/>
+              <circle cx="69" cy="16.5" r="2" fill="#2b2b2b"/>
+              <path d="M75 29 Q77.5 31 80 28.5" stroke="#2b2b2b" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+  <!-- ============ RESEARCH HIGHLIGHTS (stops 1–3) ============ -->
+  <section id="research" class="page-section journey-intro" aria-labelledby="research-title">
+    <h2 class="section-title" id="research-title">Research Highlights</h2>
     <hr class="underline left">
     <div class="clearfix"></div>
     <p class="section-intro">Selected work from Google Wearables, outlined by problem, methods, and impact.</p>
 
-    <div class="case-grid">
+    <section id="sound-audio" class="stop" aria-labelledby="sound-audio-title">
+    <span class="stop-marker" aria-hidden="true">1</span>
+      <div class="stop-body">
+        <h3 class="stop-title" id="sound-audio-title">Sound and Audio Research</h3>
+        <p class="section-intro">Voice and noise control research, from discovery to field studies.</p>
+        <div class="case-grid">
+
+      <article class="case-study">
+        <img src="img/research/voice-audio.svg" alt="Illustration of a sound waveform" width="960" height="720" loading="lazy" class="case-photo">
+        <h4>Voice and Audio Research</h4>
+        <dl>
+          <dt>Problem</dt>
+          <dd>Voice and audio features need to work in noisy, real-world conditions, not only in the lab.</dd>
+          <dt>Methods</dt>
+          <dd>Discovery research on voice and noise control, field studies of on-the-go voice concepts with Google Maps, and research on signal-to-noise conditions for voice invocation.</dd>
+          <dt>Impact</dt>
+          <dd>Informed voice and noise control direction for Wearables, and built on methods from <a href="#pub-sound">Sound as an Interface</a>, a paper on evaluating voice user interface experiences in various contexts.</dd>
+        </dl>
+        <div class="chip">Voice Interfaces</div><div class="chip">Field Research</div><div class="chip">Audio</div>
+      </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="wearables" class="stop" aria-labelledby="wearables-title">
+    <span class="stop-marker" aria-hidden="true">2</span>
+      <div class="stop-body">
+        <h3 class="stop-title" id="wearables-title">Wearables</h3>
+        <p class="section-intro">Research for Pixel Buds and Pixel Watch, from concept testing to go-to-market claims.</p>
+        <div class="case-grid">
 
       <article class="case-study">
         <img src="img/research/panel-study.jpg" alt="Outdoor sign reading “UXR Study In Progress” at a Google campus" width="960" height="720" loading="lazy" class="case-photo">
-        <h3>Product Experiment Panel and Self-Service Research Program</h3>
+        <h4>Product Experiment Panel and Self-Service Research Program</h4>
         <dl>
           <dt>Problem</dt>
           <dd>Design teams needed faster access to user feedback for concept and launch decisions.</dd>
@@ -128,7 +209,7 @@
 
       <article class="case-study">
         <img src="img/research/claims-launch.jpg" alt="Laura at the Pixel Buds Pro 2 launch display, next to the claim “Preferred 2-to-1 for comfort”" width="960" height="720" loading="lazy" class="case-photo">
-        <h3>GTM Claims Study Design</h3>
+        <h4>GTM Claims Study Design</h4>
         <dl>
           <dt>Problem</dt>
           <dd>Launch claims required validation through user research.</dd>
@@ -142,7 +223,7 @@
 
       <article class="case-study">
         <img src="img/research/surveys-welcome.jpg" alt="Survey welcome screen reading “Welcome and thanks for participating in our survey!”" width="960" height="720" loading="lazy" class="case-photo">
-        <h3>Large-Scale Quantitative Surveys</h3>
+        <h4>Large-Scale Quantitative Surveys</h4>
         <dl>
           <dt>Problem</dt>
           <dd>Design teams needed evidence at scale to decide where to focus.</dd>
@@ -156,7 +237,7 @@
 
       <article class="case-study">
         <img src="img/research/international-tokyo.jpg" alt="Laura in Tokyo, looking out over the city" width="960" height="720" loading="lazy" class="case-photo">
-        <h3>International Research</h3>
+        <h4>International Research</h4>
         <dl>
           <dt>Problem</dt>
           <dd>Anthropometric and user journey discovery was needed to understand the product's physical and social fit for users outside the US.</dd>
@@ -169,36 +250,8 @@
       </article>
 
       <article class="case-study">
-        <img src="img/research/wrist-watches.jpg" alt="A group of people showing Pixel Watches on their wrists" width="960" height="720" loading="lazy" class="case-photo">
-        <h3>Accessibility Research for Wearables</h3>
-        <dl>
-          <dt>Problem</dt>
-          <dd>Wearable experiences need to be usable by people with a wide range of abilities, at every stage of ownership.</dd>
-          <dt>Methods</dt>
-          <dd>Accessibility research across the full product experience, from packaging to first-time setup and daily use, including co-design with blind and low vision, hard of hearing, and limited mobility participants.</dd>
-          <dt>Impact</dt>
-          <dd>Defined accessibility research standards for Wearables. Pre-launch studies drove 9 TalkBack fixes, and research with hard of hearing and one-handed participants shaped the launched EQ controls and packaging.</dd>
-        </dl>
-        <div class="chip">Accessibility</div><div class="chip">Co-Design</div><div class="chip">Inclusive Research</div>
-      </article>
-
-      <article class="case-study">
-        <img src="img/research/voice-audio.svg" alt="Illustration of a sound waveform" width="960" height="720" loading="lazy" class="case-photo">
-        <h3>Voice and Audio Research</h3>
-        <dl>
-          <dt>Problem</dt>
-          <dd>Voice and audio features need to work in noisy, real-world conditions, not only in the lab.</dd>
-          <dt>Methods</dt>
-          <dd>Discovery research on voice and noise control, field studies of on-the-go voice concepts with Google Maps, and research on signal-to-noise conditions for voice invocation.</dd>
-          <dt>Impact</dt>
-          <dd>Informed voice and noise control direction for Wearables, and built on methods from <a href="#pub-sound">Sound as an Interface</a>, a paper on evaluating voice user interface experiences in various contexts.</dd>
-        </dl>
-        <div class="chip">Voice Interfaces</div><div class="chip">Field Research</div><div class="chip">Audio</div>
-      </article>
-
-      <article class="case-study">
         <img src="img/research/wrist-gesture.jpg" alt="Line drawing of a single-handed finger gesture made by the hand wearing a watch" width="666" height="500" loading="lazy" class="case-photo">
-        <h3>Single-Handed Wrist Interaction</h3>
+        <h4>Single-Handed Wrist Interaction</h4>
         <dl>
           <dt>Problem</dt>
           <dd>Wrist-worn devices typically require the opposite hand for input.</dd>
@@ -210,14 +263,43 @@
         <div class="chip">Gesture Research</div><div class="chip">Accessibility</div><div class="chip">Patent</div>
       </article>
 
-    </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="accessibility" class="stop" aria-labelledby="accessibility-title">
+    <span class="stop-marker" aria-hidden="true">3</span>
+      <div class="stop-body">
+        <h3 class="stop-title" id="accessibility-title">Accessibility Co-Design</h3>
+        <p class="section-intro">Co-design with blind and low vision, hard of hearing, and limited mobility participants.</p>
+        <div class="case-grid">
+
+      <article class="case-study">
+        <img src="img/research/wrist-watches.jpg" alt="A group of people showing Pixel Watches on their wrists" width="960" height="720" loading="lazy" class="case-photo">
+        <h4>Accessibility Research for Wearables</h4>
+        <dl>
+          <dt>Problem</dt>
+          <dd>Wearable experiences need to be usable by people with a wide range of abilities, at every stage of ownership.</dd>
+          <dt>Methods</dt>
+          <dd>Accessibility research across the full product experience, from packaging to first-time setup and daily use, including co-design with blind and low vision, hard of hearing, and limited mobility participants.</dd>
+          <dt>Impact</dt>
+          <dd>Defined accessibility research standards for Wearables. Pre-launch studies drove 9 TalkBack fixes, and research with hard of hearing and one-handed participants shaped the launched EQ controls and packaging.</dd>
+        </dl>
+        <div class="chip">Accessibility</div><div class="chip">Co-Design</div><div class="chip">Inclusive Research</div>
+      </article>
+
+        </div>
+      </div>
+    </section>
   </section>
 
-  <!-- ============ PUBLICATIONS ============ -->
-  <section id="publications" class="page-section">
-    <h2 class="section-title">Publications</h2>
-    <hr class="underline left">
-    <div class="clearfix"></div>
+  <!-- ============ PUBLICATIONS (stop 4) ============ -->
+  <section id="publications" class="page-section stop" aria-labelledby="publications-title">
+    <span class="stop-marker" aria-hidden="true">4</span>
+    <div class="stop-body">
+      <h2 class="section-title" id="publications-title">Publications</h2>
+      <hr class="underline left">
+      <div class="clearfix"></div>
     <ul class="pub-list">
       <li>
         <h3><a href="https://doi.org/10.1145/3334480.3382831" target="_blank" rel="noopener">Getting Playful with Explainable AI: Games with a Purpose to Improve Human Understanding of AI</a></h3>
@@ -235,11 +317,58 @@
     <p class="section-intro">
       <a href="https://scholar.google.com/citations?user=X9joAkwAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar profile</a>
     </p>
+    </div>
+  </section>
+
+  <!-- ============ TEACHING (stop 5) ============ -->
+  <section id="teaching" class="page-section stop" aria-labelledby="teaching-title">
+    <span class="stop-marker" aria-hidden="true">5</span>
+    <div class="stop-body">
+      <h2 class="section-title" id="teaching-title">Teaching</h2>
+      <hr class="underline left">
+      <div class="clearfix"></div>
+    <div class="role">
+      <img src="img/CMU.png" alt="" class="role-logo">
+      <div>
+        <h3>Adjunct Faculty, Carnegie Mellon University</h3>
+        <p class="role-meta">Integrated Innovation Institute · 2023–Present</p>
+        <p>Teaches Design for Production and Sustainability.</p>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <!-- ============ BAGPIPES AND COMMUNITY (stop 6) ============ -->
+  <section id="community" class="page-section stop" aria-labelledby="community-title">
+    <span class="stop-marker" aria-hidden="true">6</span>
+    <div class="stop-body">
+      <h2 class="section-title" id="community-title">Bagpipes and Community</h2>
+      <hr class="underline left">
+      <div class="clearfix"></div>
+      <div class="community">
+        <figure class="community-photo">
+          <img src="img/journey/burns-day.jpg" alt="Laura playing the bagpipes in a kilt at a Burns Day celebration at Electronic Arts" width="800" height="786" loading="lazy">
+          <figcaption>Burns Day at Electronic Arts, 2019</figcaption>
+        </figure>
+        <div class="community-copy">
+          <h3>Bagpipes</h3>
+          <p>Has played bagpipes with the Carnegie Mellon Pipes and Drums, performing on campus and nationally, and with the Silicon Valley Pipe Band.</p>
+          <p>Introduced a Burns Day celebration at Electronic Arts in January 2019, with poetry, food, and bagpipe playing. <a href="projects/ea.html">More from EA</a></p>
+          <h3>Women in STEM</h3>
+          <ul class="plain-list">
+            <li>Reviewer for the Grace Hopper Celebration</li>
+            <li>Volunteer with IEEE Women in Engineering</li>
+            <li>Microsoft YouthSpark Ambassador</li>
+            <li>Co-founder of She Innovates, an all-female hackathon at the University of Pittsburgh</li>
+          </ul>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- ============ EXPERIENCE ============ -->
-  <section id="experience" class="page-section">
-    <h2 class="section-title">Experience</h2>
+  <section id="experience" class="page-section" aria-labelledby="experience-title">
+    <h2 class="section-title" id="experience-title">Experience</h2>
     <hr class="underline left">
     <div class="clearfix"></div>
 
@@ -249,15 +378,6 @@
         <h3>Senior Design Researcher, Google</h3>
         <p class="role-meta">Wearables · 2020–Present (Senior since 2024)</p>
         <p>0-to-1 research studies across programs, including Pixel Buds Pro 2, Pixel Buds Pro, Pixel Watch, and Pixel Buds A-Series.</p>
-      </div>
-    </div>
-
-    <div class="role">
-      <img src="img/CMU.png" alt="" class="role-logo">
-      <div>
-        <h3>Adjunct Faculty, Carnegie Mellon University</h3>
-        <p class="role-meta">Integrated Innovation Institute · 2023–Present</p>
-        <p>Teaches Design for Production and Sustainability.</p>
       </div>
     </div>
 
@@ -364,9 +484,11 @@
     </div>
   </section>
 
-  <!-- ============ CONTACT ============ -->
-  <section id="contact" class="page-section">
-    <h2 class="section-title">Contact</h2>
+  <!-- ============ CONTACT (end of the trail) ============ -->
+  <section id="contact" class="page-section stop stop-final" aria-labelledby="contact-title">
+    <span class="stop-marker stop-end" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" focusable="false"><g fill="currentColor"><ellipse cx="12" cy="16" rx="5.2" ry="4.4"/><circle cx="5.5" cy="10" r="2.3"/><circle cx="9.5" cy="6" r="2.3"/><circle cx="14.5" cy="6" r="2.3"/><circle cx="18.5" cy="10" r="2.3"/></g></svg></span>
+    <div class="stop-body">
+    <h2 class="section-title" id="contact-title">Contact</h2>
     <hr class="underline left">
     <div class="clearfix"></div>
     <p class="section-intro">
@@ -374,7 +496,9 @@
       <a href="https://www.linkedin.com/in/laurabethfulton" target="_blank" rel="noopener">LinkedIn</a> ·
       <a href="#publications">Publications</a>
     </p>
+    </div>
   </section>
+  </div>
 
   </main>
 
@@ -387,6 +511,7 @@
   <script src="js/materialize.js"></script>
   <script src="js/init.js"></script>
   <script src="js/contact.js"></script>
+  <script src="js/journey.js"></script>
   <script>document.getElementById('footer-year').textContent = new Date().getFullYear();</script>
 </body>
 </html>
