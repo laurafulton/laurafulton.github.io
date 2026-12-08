@@ -924,6 +924,7 @@ main:focus {
   --badge: 28px;
   --corgi-w: 100px;
   --corgi-h: 85px;
+  --finale-scale: 1.3;
   --trail: #9fd6c7;
   position: relative;
   padding-left: calc(var(--rail) + var(--rail-gap));
@@ -1005,21 +1006,59 @@ main:focus {
 .journey.has-trail .rail-corgi {
   display: block;
 }
+/* Poses: every image shares one scale (100% of --corgi-w = 640 image px), feet on the path.
+   Only one pose is shown; swaps are a 300ms opacity crossfade. */
 .rail-corgi img {
   position: absolute;
   left: 50%;
   bottom: 0;
-  height: 100%;
-  width: auto;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  opacity: 0;
   transform: translateX(-50%);
+  transition: opacity 0.3s ease;
 }
+.rail-corgi img.is-shown {
+  opacity: 1;
+}
+.rail-corgi .pose-earbuds  { width: 94.7%; }
+.rail-corgi .pose-watch    { width: 99.8%; }
+.rail-corgi .pose-reading  { width: 96.3%; }
+/* Finale: about 30% larger than the traveling corgi (still inside the rail) */
+.rail-corgi .pose-bagpipes { width: calc(100.9% * var(--finale-scale)); }
+
 /* Gentle walking bob while the corgi travels (off under reduced motion) */
-.rail-corgi.is-walking .rail-corgi-stand {
+.rail-corgi.is-walking .pose-standing {
   animation: corgi-bob 0.42s ease-in-out infinite alternate;
 }
 @keyframes corgi-bob {
   from { transform: translateX(-50%) translateY(0); }
   to   { transform: translateX(-50%) translateY(-4px); }
+}
+/* At stop 6 the bagpiper bobs very gently, as if keeping time (motion mode only) */
+.journey-on .rail-corgi .pose-bagpipes.is-shown {
+  animation: corgi-keep-time 0.75s ease-in-out infinite alternate;
+}
+@keyframes corgi-keep-time {
+  from { transform: translateX(-50%) translateY(0); }
+  to   { transform: translateX(-50%) translateY(-2px); }
+}
+
+/* Stop 1: the waveform's bars pulse while the corgi is at this stop (motion mode only) */
+.waveform .wave-bars rect {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.journey-on #sound-audio.is-playing .wave-bars rect {
+  animation: wave-pulse 0.9s ease-in-out infinite alternate;
+}
+.journey-on #sound-audio.is-playing .wave-bars rect:nth-child(3n+1) { animation-duration: 0.7s; animation-delay: -0.2s; }
+.journey-on #sound-audio.is-playing .wave-bars rect:nth-child(3n+2) { animation-duration: 1.1s; animation-delay: -0.5s; }
+.journey-on #sound-audio.is-playing .wave-bars rect:nth-child(4n)   { animation-duration: 0.8s; animation-delay: -0.35s; }
+@keyframes wave-pulse {
+  from { transform: scaleY(1); }
+  to   { transform: scaleY(0.45); }
 }
 
 /* Stop badges: centred on the rail, level with each stop heading */
@@ -1224,6 +1263,7 @@ a.media-card img {
     --badge: 24px;
     --corgi-w: 54px;
     --corgi-h: 46px;
+    --finale-scale: 1.15; /* the 60px phone rail cannot fit 1.3x without overlapping content */
   }
   .contact-row {
     gap: 16px;
@@ -1258,7 +1298,8 @@ a.media-card img {
   .journey-on .stop-badge-fill {
     opacity: 1;
   }
-  .rail-corgi img {
+  .rail-corgi img,
+  .wave-bars rect {
     animation: none !important;
     transition: none !important;
   }

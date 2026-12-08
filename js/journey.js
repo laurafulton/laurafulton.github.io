@@ -6,7 +6,11 @@
  * to scroll position):
  *   - draws the dotted SVG path from top to bottom,
  *   - walks the corgi down the rail along that path, with a gentle bob while it moves,
- *   - holds the corgi at each of the six stops, filling the stop's badge when it arrives.
+ *   - holds the corgi at each of the six stops, filling the stop's badge when it arrives,
+ *   - lets the corgi act out the stop while it is there: a 300ms crossfade to that stop's pose
+ *     (earbuds, smartwatch, standing, reading glasses, standing, bagpipes), and back to the
+ *     standing corgi when it walks on. At stop 1 the waveform's bars pulse; at stop 6 the
+ *     larger bagpiper bobs gently in time. No sound.
  * The journey ends at stop 6. Scrolling back up reverses everything (the timeline is scrubbed).
  * The sitting corgi at Contact is a plain image in the page, not part of this script.
  *
@@ -14,7 +18,8 @@
  * never overlaps content.
  *
  * Static version: with prefers-reduced-motion, or if GSAP fails to load, the path is fully
- * drawn, every badge is filled, and the corgi rests at stop 6 with no travel and no bob.
+ * drawn, every badge is filled, and the bagpipes corgi rests at stop 6 with no travel, no bob
+ * and no pulsing.
  * Without JavaScript, CSS shows a dotted path and filled badges.
  */
 (function () {
@@ -30,6 +35,14 @@
   var path = art.querySelector('.trail-path');
   var corgi = art.querySelector('.rail-corgi');
   var markers = [].slice.call(journey.querySelectorAll('.stop-marker'));
+  var stops = markers.map(function (m) { return m.closest('.stop'); });
+  // The pose the corgi takes at each stop (null: it stays standing).
+  var STOP_POSES = ['earbuds', 'watch', null, 'reading', null, 'bagpipes'];
+  var poseImgs = {};
+  [].forEach.call(corgi.querySelectorAll('.corgi-pose'), function (img) {
+    poseImgs[img.className.match(/pose-(\w+)/)[1]] = img;
+  });
+  var currentPose = 'standing', playingStop = -1;
   var startEl = document.getElementById('research-title');
   var root = document.documentElement;
   var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
@@ -57,12 +70,15 @@
     var badge = markers.length ? markers[0].offsetHeight : 24;
 
     // Where the corgi's feet rest: top of the rail, then just above each badge.
-    // The path ends at badge 6.
+    // The path ends where the corgi stands at stop 6.
     startY = Math.max(corgiH + 6, relY(startEl));
     stopYs = markers.map(function (m) { return relY(m) - badge / 2 - 4; });
     endY = stopYs[stopYs.length - 1];
 
+    // The path's last point is where the corgi stands at stop 6, so the corgi is centred in the
+    // rail there and the larger bagpipes finale fits without clipping.
     var ys = [startY].concat(markers.map(relY));
+    ys[ys.length - 1] = endY;
     var d = 'M' + cx + ' ' + startY, side = 1;
     for (var i = 1; i < ys.length; i++) {
       var y0 = ys[i - 1], y1 = ys[i], span = y1 - y0;
@@ -109,8 +125,18 @@
     clip.style.transform = 'translate3d(0,' + (d - H) + 'px,0)';
     inner.style.transform = 'translate3d(0,' + (H - d) + 'px,0)';
 
+    var atStop = -1;
     for (var i = 0; i < markers.length; i++) {
       markers[i].classList.toggle('is-reached', y >= stopYs[i] - 1);
+      if (Math.abs(y - stopYs[i]) <= 1) atStop = i;
+    }
+    setPose(atStop >= 0 && STOP_POSES[atStop] ? STOP_POSES[atStop] : 'standing');
+
+    // Stop 1: the waveform pulses only while the corgi is there (motion mode only).
+    var playing = motionOn() && atStop === 0 ? 0 : -1;
+    if (playing !== playingStop) {
+      stops[0].classList.toggle('is-playing', playing === 0);
+      playingStop = playing;
     }
 
     if (lastY !== null && Math.abs(y - lastY) > 0.5) {
@@ -119,6 +145,13 @@
       walkTimer = setTimeout(function () { corgi.classList.remove('is-walking'); }, 140);
     }
     lastY = y;
+  }
+
+  function setPose(name) {
+    if (name === currentPose || !poseImgs[name]) return;
+    poseImgs[currentPose].classList.remove('is-shown');
+    poseImgs[name].classList.add('is-shown');
+    currentPose = name;
   }
 
   /* ---------- Scroll timeline (scroll distance in px = timeline time) ---------- */
