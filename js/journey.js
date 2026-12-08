@@ -1,21 +1,21 @@
 /*
  * Corgi journey (home page).
  *
- * A rail in the left margin runs from Research Highlights to Contact. As the visitor scrolls,
- * a GSAP ScrollTrigger timeline (scrub: true, so it is tied directly to scroll position):
+ * A rail in the left margin runs from Research Highlights to stop 6 (Bagpipes and Community).
+ * As the visitor scrolls, a GSAP ScrollTrigger timeline (scrub: true, so it is tied directly
+ * to scroll position):
  *   - draws the dotted SVG path from top to bottom,
- *   - walks the corgi down the rail along that path,
- *   - holds the corgi at each of the six stops while that section is in view, filling the
- *     stop's badge when the corgi arrives,
- *   - swaps the standing corgi for the sitting corgi at Contact.
- * Scrolling back up reverses everything, because the timeline is scrubbed.
+ *   - walks the corgi down the rail along that path, with a gentle bob while it moves,
+ *   - holds the corgi at each of the six stops, filling the stop's badge when it arrives.
+ * The journey ends at stop 6. Scrolling back up reverses everything (the timeline is scrubbed).
+ * The sitting corgi at Contact is a plain image in the page, not part of this script.
  *
  * Only transform and opacity change. The corgi lives inside the rail (which clips it), so it
  * never overlaps content.
  *
  * Static version: with prefers-reduced-motion, or if GSAP fails to load, the path is fully
- * drawn, every badge is filled, and the sitting corgi rests at Contact. Without JavaScript,
- * CSS shows the same static version.
+ * drawn, every badge is filled, and the corgi rests at stop 6 with no travel and no bob.
+ * Without JavaScript, CSS shows a dotted path and filled badges.
  */
 (function () {
   'use strict';
@@ -31,7 +31,6 @@
   var corgi = art.querySelector('.rail-corgi');
   var markers = [].slice.call(journey.querySelectorAll('.stop-marker'));
   var startEl = document.getElementById('research-title');
-  var endEl = journey.querySelector('.rail-end-dot');
   var root = document.documentElement;
   var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
   var hasGsap = !!(window.gsap && window.ScrollTrigger);
@@ -57,12 +56,13 @@
     var A = sway / 0.289;                                           // control offset giving that sway
     var badge = markers.length ? markers[0].offsetHeight : 24;
 
-    // Where the corgi's feet rest: top of the rail, just above each badge, and on the end dot.
+    // Where the corgi's feet rest: top of the rail, then just above each badge.
+    // The path ends at badge 6.
     startY = Math.max(corgiH + 6, relY(startEl));
     stopYs = markers.map(function (m) { return relY(m) - badge / 2 - 4; });
-    endY = relY(endEl);
+    endY = stopYs[stopYs.length - 1];
 
-    var ys = [startY].concat(markers.map(relY), [endY]);
+    var ys = [startY].concat(markers.map(relY));
     var d = 'M' + cx + ' ' + startY, side = 1;
     for (var i = 1; i < ys.length; i++) {
       var y0 = ys[i - 1], y1 = ys[i], span = y1 - y0;
@@ -112,7 +112,6 @@
     for (var i = 0; i < markers.length; i++) {
       markers[i].classList.toggle('is-reached', y >= stopYs[i] - 1);
     }
-    corgi.classList.toggle('is-sitting', y >= endY - 1);
 
     if (lastY !== null && Math.abs(y - lastY) > 0.5) {
       corgi.classList.add('is-walking');
@@ -134,8 +133,8 @@
     var jTop = journey.getBoundingClientRect().top + window.pageYOffset;
     var at = function (y) { return jTop + y - ANCHOR * vh; };  // scroll offset where y meets the anchor line
 
-    // Arrival scroll positions for each stop and the end, in order and reachable.
-    var arrive = markers.map(function (m) { return at(relY(m)); }).concat([at(endY)]);
+    // Arrival scroll positions for each stop, in order and reachable.
+    var arrive = markers.map(function (m) { return at(relY(m)); });
     var last = arrive.length - 1;
     arrive[last] = Math.min(arrive[last], maxScroll - 1);
     for (var i = last - 1; i >= 0; i--) arrive[i] = Math.min(arrive[i], arrive[i + 1] - 60);
@@ -147,12 +146,11 @@
     // viewport), then walk on. Walking slightly faster than the page keeps the corgi in view
     // through long sections. Short sections get a shorter hold so the walk still fits.
     var HOLD = 0.35;
-    var leave = markers.map(function (m, k) {
-      var gap = arrive[k + 1] - arrive[k];
-      return arrive[k] + Math.min(HOLD * vh, 0.55 * gap);
+    var leave = arrive.slice(0, last).map(function (a, k) {
+      return a + Math.min(HOLD * vh, 0.55 * (arrive[k + 1] - a));
     });
 
-    var targets = stopYs.concat([endY]);
+    var targets = stopYs;
     proxy.y = startY;
     tl = window.gsap.timeline({
       defaults: { ease: 'none' },

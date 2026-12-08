@@ -99,11 +99,11 @@
   </section>
 
   <!-- ============ JOURNEY ============
-       A rail in the left margin, from Research Highlights to Contact. As you scroll, the path draws
-       itself and a corgi walks down it, pausing at each of six stops (the badge fills in), and
-       sits at Contact. Scrolling up reverses it. js/journey.js drives this with GSAP ScrollTrigger.
-       Without JavaScript, or with reduced motion: path fully drawn, badges filled, corgi sitting
-       at Contact, all content visible. -->
+       A rail in the left margin, from Research Highlights to stop 6 (Bagpipes and Community).
+       As you scroll, the path draws itself and a corgi walks down it, pausing at each stop while
+       its badge fills in. Scrolling up reverses it. js/journey.js drives this with GSAP
+       ScrollTrigger. Without JavaScript, or with reduced motion: path fully drawn, badges filled,
+       corgi resting at stop 6, all content visible. The sitting corgi at Contact is a plain image. -->
   <div class="journey" id="journey">
     <div class="journey-art" aria-hidden="true">
       <div class="trail-clip"><div class="trail-inner">
@@ -111,7 +111,6 @@
       </div></div>
       <div class="rail-corgi">
         <img class="rail-corgi-stand" src="img/journey/corgi-standing.png" alt="" width="640" height="546">
-        <img class="rail-corgi-sit" src="img/journey/corgi-sitting.png" alt="" width="564" height="640">
       </div>
     </div>
 
@@ -327,6 +326,10 @@
     </div>
   </section>
 
+  </div>
+  <!-- end of the journey: no rail below stop 6 -->
+
+  <div class="journey-after">
   <!-- ============ EXPERIENCE ============ -->
   <section id="experience" class="page-section" aria-labelledby="experience-title">
     <h2 class="section-title" id="experience-title">Experience</h2>
@@ -422,18 +425,20 @@
     </div>
   </section>
 
-  <!-- ============ CONTACT (end of the trail) ============ -->
-  <section id="contact" class="page-section journey-end" aria-labelledby="contact-title">
-    <span class="rail-end" aria-hidden="true"><img class="rail-end-corgi" src="img/journey/corgi-sitting.png" alt="" width="564" height="640" loading="lazy"><span class="rail-end-dot"></span></span>
-    <div class="stop-body">
-    <h2 class="section-title" id="contact-title">Contact</h2>
-    <hr class="underline left">
-    <div class="clearfix"></div>
-    <p class="section-intro">
-      <a href="https://www.linkedin.com/in/laurabethfulton" data-contact>Email</a> ·
-      <a href="https://www.linkedin.com/in/laurabethfulton" target="_blank" rel="noopener">LinkedIn</a> ·
-      <a href="#publications">Publications</a>
-    </p>
+  <!-- ============ CONTACT ============ -->
+  <section id="contact" class="page-section" aria-labelledby="contact-title">
+    <div class="contact-row">
+      <div class="contact-copy">
+        <h2 class="section-title" id="contact-title">Contact</h2>
+        <hr class="underline left">
+        <div class="clearfix"></div>
+        <p class="section-intro">
+          <a href="https://www.linkedin.com/in/laurabethfulton" data-contact>Email</a> ·
+          <a href="https://www.linkedin.com/in/laurabethfulton" target="_blank" rel="noopener">LinkedIn</a> ·
+          <a href="#publications">Publications</a>
+        </p>
+      </div>
+      <img class="contact-corgi" src="img/journey/corgi-sitting.png" alt="" width="564" height="640" loading="lazy">
     </div>
   </section>
   </div>
