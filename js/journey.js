@@ -14,7 +14,9 @@
  * The journey ends at stop 6. Scrolling back up reverses everything (the timeline is scrubbed).
  * The sitting corgi at Contact is a plain image in the page, not part of this script.
  *
- * Only transform and opacity change. The corgi lives inside the rail (which clips it), so it
+ * The corgi moves by transform and the poses crossfade by opacity. The path is revealed by
+ * the height of a small clipping box in the rail (no layer tricks, so every browser clips it the
+ * same way). The corgi lives inside the rail (which clips it), so it
  * never overlaps content.
  *
  * Static version: with prefers-reduced-motion, or if GSAP fails to load, the path is fully
@@ -43,6 +45,7 @@
     poseImgs[img.className.match(/pose-(\w+)/)[1]] = img;
   });
   var currentPose = 'standing', playingStop = -1;
+  var zones = null;   // scroll ranges (motion mode) in which each stop's pose is shown
   var startEl = document.getElementById('research-title');
   var root = document.documentElement;
   var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
@@ -93,7 +96,6 @@
     svg.setAttribute('height', H);
     svg.setAttribute('viewBox', '0 0 ' + rail + ' ' + H);
     path.setAttribute('d', d);
-    clip.style.height = H + 'px';
 
     samples = [];
     var total = path.getTotalLength(), count = Math.max(2, Math.ceil(total / 6));
@@ -122,22 +124,12 @@
 
     // Draw the path down to the corgi's feet: two opposing translations reveal it top to bottom.
     var d = Math.max(0, Math.min(H, y + 2));
-    clip.style.transform = 'translate3d(0,' + (d - H) + 'px,0)';
-    inner.style.transform = 'translate3d(0,' + (H - d) + 'px,0)';
+    clip.style.height = d + 'px';
 
-    var atStop = -1;
     for (var i = 0; i < markers.length; i++) {
       markers[i].classList.toggle('is-reached', y >= stopYs[i] - 1);
-      if (Math.abs(y - stopYs[i]) <= 1) atStop = i;
     }
-    setPose(atStop >= 0 && STOP_POSES[atStop] ? STOP_POSES[atStop] : 'standing');
-
-    // Stop 1: the waveform pulses only while the corgi is there (motion mode only).
-    var playing = motionOn() && atStop === 0 ? 0 : -1;
-    if (playing !== playingStop) {
-      stops[0].classList.toggle('is-playing', playing === 0);
-      playingStop = playing;
-    }
+    updatePose(y);
 
     if (lastY !== null && Math.abs(y - lastY) > 0.5) {
       corgi.classList.add('is-walking');
@@ -145,6 +137,32 @@
       walkTimer = setTimeout(function () { corgi.classList.remove('is-walking'); }, 140);
     }
     lastY = y;
+  }
+
+  // Which stop the corgi is acting out. In motion mode this is a scroll range around each stop:
+  // from just before the corgi arrives until just after it walks on, so even a quick scroll
+  // spends time in it. In the static version the corgi rests at stop 6.
+  function stopAt(y) {
+    if (zones) {
+      var s = window.pageYOffset;
+      for (var k = 0; k < zones.length; k++) {
+        if (s >= zones[k][0] && s <= zones[k][1]) return k;
+      }
+      return -1;
+    }
+    for (var i = 0; i < stopYs.length; i++) if (Math.abs(y - stopYs[i]) <= 1) return i;
+    return -1;
+  }
+
+  function updatePose(y) {
+    var k = stopAt(y);
+    setPose(k >= 0 && STOP_POSES[k] ? STOP_POSES[k] : 'standing');
+    // Stop 1: the waveform pulses only while the corgi is there (motion mode only).
+    var playing = zones && k === 0 ? 0 : -1;
+    if (playing !== playingStop) {
+      stops[0].classList.toggle('is-playing', playing === 0);
+      playingStop = playing;
+    }
   }
 
   function setPose(name) {
@@ -156,6 +174,7 @@
 
   /* ---------- Scroll timeline (scroll distance in px = timeline time) ---------- */
   function killTimeline() {
+    zones = null;
     if (tl) { if (tl.scrollTrigger) tl.scrollTrigger.kill(); tl.kill(); tl = null; }
   }
 
@@ -181,6 +200,16 @@
     var HOLD = 0.35;
     var leave = arrive.slice(0, last).map(function (a, k) {
       return a + Math.min(HOLD * vh, 0.55 * (arrive[k + 1] - a));
+    });
+
+    // Pose zones: the hold at each stop, widened by MARGIN of the viewport on both sides
+    // (never past halfway to the neighbouring stop's hold). Stop 6 lasts to the end of the page.
+    var MARGIN = 0.12 * vh;
+    zones = arrive.map(function (a, k) {
+      var from = a - MARGIN, to = k < last ? leave[k] + MARGIN : Infinity;
+      if (k > 0) from = Math.max(from, (leave[k - 1] + a) / 2);
+      if (k < last) to = Math.min(to, (leave[k] + arrive[k + 1]) / 2);
+      return [from, to];
     });
 
     var targets = stopYs;
@@ -229,6 +258,7 @@
     }).observe(journey);
   }
   window.addEventListener('resize', scheduleRelayout);
+  window.addEventListener('scroll', function () { if (zones) updatePose(lastY); }, { passive: true });
   window.addEventListener('load', scheduleRelayout);
   if (reduce.addEventListener) reduce.addEventListener('change', relayout);
   else if (reduce.addListener) reduce.addListener(relayout);
