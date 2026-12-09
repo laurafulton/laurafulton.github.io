@@ -8,7 +8,7 @@
  *   - walks the corgi down the rail along that path, with a gentle bob while it moves,
  *   - holds the corgi at each of the six stops, filling the stop's badge when it arrives,
  *   - lets the corgi act out the stop while it is there: a 300ms crossfade to that stop's pose
- *     (earbuds, smartwatch, standing, reading glasses, standing, bagpipes), and back to the
+ *     (earbuds, smartwatch, accessibility symbol, reading glasses, standing, bagpipes), and back to the
  *     standing corgi when it walks on. At stop 1 the waveform's bars pulse; at stop 6 the
  *     larger bagpiper bobs gently in time. No sound.
  * The journey ends at stop 6. Scrolling back up reverses everything (the timeline is scrubbed).
@@ -39,7 +39,7 @@
   var markers = [].slice.call(journey.querySelectorAll('.stop-marker'));
   var stops = markers.map(function (m) { return m.closest('.stop'); });
   // The pose the corgi takes at each stop (null: it stays standing).
-  var STOP_POSES = ['earbuds', 'watch', null, 'reading', null, 'bagpipes'];
+  var STOP_POSES = ['earbuds', 'watch', 'accessibility', 'reading', null, 'bagpipes'];
   var poseImgs = {};
   [].forEach.call(corgi.querySelectorAll('.corgi-pose'), function (img) {
     poseImgs[img.className.match(/pose-(\w+)/)[1]] = img;
