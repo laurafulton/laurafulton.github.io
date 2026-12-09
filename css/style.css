@@ -925,6 +925,7 @@ main:focus {
   --corgi-w: 100px;
   --corgi-h: 85px;
   --finale-scale: 1.3;
+  --hop: -10px;
   --trail: #9fd6c7;
   position: relative;
   padding-left: calc(var(--rail) + var(--rail-gap));
@@ -1024,8 +1025,8 @@ main:focus {
 .rail-corgi img.is-shown {
   opacity: 1;
 }
-.rail-corgi .pose-earbuds  { width: 94.7%; }
-.rail-corgi .pose-watch    { width: 99.8%; }
+.rail-corgi .pose-earbuds  { width: 79.5%; }
+.rail-corgi .pose-watch    { width: 79.4%; }
 .rail-corgi .pose-reading  { width: 96.3%; }
 /* Finale: about 30% larger than the traveling corgi (still inside the rail) */
 .rail-corgi .pose-bagpipes { width: calc(100.9% * var(--finale-scale)); }
@@ -1045,6 +1046,18 @@ main:focus {
 @keyframes corgi-keep-time {
   from { transform: translateX(-50%) translateY(0); }
   to   { transform: translateX(-50%) translateY(-2px); }
+}
+
+/* A small hop when the corgi arrives at a stop (motion mode only; reduced motion turns it off) */
+.journey-on .rail-corgi.is-hopping .corgi-pose.is-shown {
+  animation: corgi-hop 0.5s ease-out 1;
+}
+@keyframes corgi-hop {
+  0%   { transform: translateX(-50%) translateY(0); }
+  35%  { transform: translateX(-50%) translateY(var(--hop)); }
+  65%  { transform: translateX(-50%) translateY(0); }
+  80%  { transform: translateX(-50%) translateY(calc(var(--hop) * 0.25)); }
+  100% { transform: translateX(-50%) translateY(0); }
 }
 
 /* Stop 1: the waveform's bars pulse while the corgi is at this stop (motion mode only) */
@@ -1266,6 +1279,7 @@ a.media-card img {
     --corgi-w: 54px;
     --corgi-h: 46px;
     --finale-scale: 1.15; /* the 60px phone rail cannot fit 1.3x without overlapping content */
+    --hop: -6px;
   }
   .contact-row {
     gap: 16px;

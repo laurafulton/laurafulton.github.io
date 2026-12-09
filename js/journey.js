@@ -44,7 +44,7 @@
   [].forEach.call(corgi.querySelectorAll('.corgi-pose'), function (img) {
     poseImgs[img.className.match(/pose-(\w+)/)[1]] = img;
   });
-  var currentPose = 'standing', playingStop = -1;
+  var currentPose = 'standing', playingStop = -1, lastArrived = -1, hopTimer = null;
   var zones = null;   // scroll ranges (motion mode) in which each stop's pose is shown
   var startEl = document.getElementById('research-title');
   var root = document.documentElement;
@@ -137,6 +137,15 @@
       walkTimer = setTimeout(function () { corgi.classList.remove('is-walking'); }, 140);
     }
     lastY = y;
+
+    // A small hop the moment the corgi arrives at a stop (either direction), to draw the eye
+    // to its new pose. Motion mode only.
+    var arrived = -1;
+    if (zones) for (var a = 0; a < stopYs.length; a++) if (Math.abs(y - stopYs[a]) <= 1) arrived = a;
+    if (arrived !== lastArrived) {
+      if (arrived >= 0 && lastArrived !== -2) hop();
+      lastArrived = arrived;
+    }
   }
 
   // Which stop the corgi is acting out. In motion mode this is a scroll range around each stop:
@@ -165,6 +174,14 @@
     }
   }
 
+  function hop() {
+    corgi.classList.remove('is-hopping');
+    void corgi.offsetWidth;            // restart the animation if it is already running
+    corgi.classList.add('is-hopping');
+    clearTimeout(hopTimer);
+    hopTimer = setTimeout(function () { corgi.classList.remove('is-hopping'); }, 600);
+  }
+
   function setPose(name) {
     if (name === currentPose || !poseImgs[name]) return;
     poseImgs[currentPose].classList.remove('is-shown');
@@ -175,6 +192,7 @@
   /* ---------- Scroll timeline (scroll distance in px = timeline time) ---------- */
   function killTimeline() {
     zones = null;
+    lastArrived = -2;
     if (tl) { if (tl.scrollTrigger) tl.scrollTrigger.kill(); tl.kill(); tl = null; }
   }
 
