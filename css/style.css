@@ -1025,8 +1025,8 @@ main:focus {
 .rail-corgi img.is-shown {
   opacity: 1;
 }
-.rail-corgi .pose-earbuds  { width: 94.7%; }
-.rail-corgi .pose-watch    { width: 99.8%; }
+.rail-corgi .pose-earbuds  { width: 79.5%; }
+.rail-corgi .pose-watch    { width: 79.4%; }
 .rail-corgi .pose-reading  { width: 96.3%; }
 /* Finale: about 30% larger than the traveling corgi (still inside the rail) */
 .rail-corgi .pose-bagpipes { width: calc(100.9% * var(--finale-scale)); }
